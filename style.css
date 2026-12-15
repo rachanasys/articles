@@ -188,3 +188,7 @@ tbody tr:hover { background: color-mix(in srgb, var(--accent) 5%, transparent); 
   .quiz-box { padding: 20px; }
   .q-text { font-size: 1.2rem; }
 }
+
+.nav a.nav-cta { background: var(--accent); color: #fff; }
+.nav a.nav-cta:hover { background: var(--accent); color: #fff; }
+.share { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; }

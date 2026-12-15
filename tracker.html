@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opportunity Tracker</title>
+  <meta name="description" content="Log your opportunities, record the effort you put in, plan what's next, and see your follow-through in analytics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tracker.css">
+</head>
+<body>
+
+  <!-- Loading -->
+  <div id="loadingView" class="center-screen"><p class="muted">Loading…</p></div>
+
+  <!-- Load error -->
+  <div id="errorView" class="center-screen" hidden>
+    <div class="auth-card">
+      <h2>Couldn't load your data</h2>
+      <p class="muted" id="errorMsg"></p>
+      <button class="btn" data-action="retry">Try again</button>
+      <button class="btn ghost" data-action="logout">Log out</button>
+    </div>
+  </div>
+
+  <!-- Auth -->
+  <div id="authView" class="center-screen" hidden>
+    <div class="auth-card">
+      <a class="back" href="index.html">← Back to the book</a>
+      <h1 class="auth-title">Opportunity Tracker</h1>
+      <p class="muted">Don't let it sit on the cushion. Log it, work on it, see your follow-through.</p>
+      <div class="seg" role="tablist">
+        <button type="button" class="seg-btn active" data-action="auth-tab" data-tab="login">Log in</button>
+        <button type="button" class="seg-btn" data-action="auth-tab" data-tab="signup">Sign up</button>
+      </div>
+      <form id="authForm" autocomplete="on" novalidate>
+        <label class="field name-field" hidden>Your name
+          <input type="text" id="authName" autocomplete="name" maxlength="60">
+        </label>
+        <label class="field">Email
+          <input type="email" id="authEmail" autocomplete="email" required>
+        </label>
+        <label class="field">Password
+          <input type="password" id="authPass" autocomplete="current-password" minlength="6" required>
+        </label>
+        <p class="form-error" id="authError" role="alert"></p>
+        <button class="btn block" type="submit" id="authSubmit">Log in</button>
+      </form>
+      <button class="btn ghost block" id="googleBtn" data-action="google" hidden>Continue with Google</button>
+      <p class="mode-note" id="modeNote"></p>
+    </div>
+  </div>
+
+  <!-- App -->
+  <div id="appView" hidden>
+    <header class="topbar">
+      <a class="brand" href="#/dashboard">Opportunity Tracker</a>
+      <nav class="nav">
+        <a href="#/dashboard" data-nav="dashboard">Dashboard</a>
+        <a href="#/opps" data-nav="opps">Opportunities</a>
+      </nav>
+      <span class="save-state" id="saveState" aria-live="polite"></span>
+      <button class="icon-btn" data-action="theme" aria-label="Toggle dark mode" id="themeBtn">🌙</button>
+      <details class="user-menu">
+        <summary id="userBtn" aria-label="Account menu">?</summary>
+        <div class="menu">
+          <div class="menu-head"><strong id="userName"></strong><span id="userEmail" class="muted"></span></div>
+          <a href="index.html">Read the book</a>
+          <button data-action="export">Export my data</button>
+          <button data-action="import">Import data</button>
+          <button data-action="logout">Log out</button>
+        </div>
+      </details>
+    </header>
+    <main id="view"></main>
+  </div>
+
+  <dialog id="dlg"></dialog>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="firebase-config.js"></script>
+  <script src="tracker.js"></script>
+</body>
+</html>
